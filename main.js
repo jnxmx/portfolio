@@ -88,11 +88,15 @@ document.addEventListener('DOMContentLoaded', () => {
         carousel.insertBefore(buildCloneFragment(copiesPerSide), carousel.firstChild);
         carousel.appendChild(buildCloneFragment(copiesPerSide));
 
-        // Ensure cloned muted GIF-style videos keep muted property and autoplay cleanly
-        carousel.querySelectorAll('video[data-loop-gif]').forEach(v => {
-            v.muted = true;
-            v.loop = true;
-            v.play().catch(() => {});
+        // Mark native interactive videos and ensure cloned muted GIF-style videos keep muted property and autoplay cleanly
+        carousel.querySelectorAll('video').forEach(v => {
+            if (v.hasAttribute('data-loop-gif')) {
+                v.muted = true;
+                v.loop = true;
+                v.play().catch(() => {});
+            } else if (v.hasAttribute('controls')) {
+                v.dataset.nativeControls = '1';
+            }
         });
 
         const slides = Array.from(carousel.querySelectorAll('.workshop-slide'));
@@ -127,8 +131,13 @@ document.addEventListener('DOMContentLoaded', () => {
 
         function syncActiveSlide(virtualIdx) {
             activeIndex = virtualIdx;
+            const mobileControlsOnly = isMobileCentered();
             slides.forEach((slide, idx) => {
-                slide.classList.toggle('is-active', idx === activeIndex);
+                const isActive = idx === activeIndex;
+                slide.classList.toggle('is-active', isActive);
+                slide.querySelectorAll('video[data-native-controls]').forEach(v => {
+                    v.controls = mobileControlsOnly ? isActive : true;
+                });
             });
         }
 
