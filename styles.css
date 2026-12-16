@@ -1,7 +1,7 @@
 :root {
     --bg-color: #f4f4f0; /* Warm off-white */
     --text-color: #111111;
-    --font-size: 20px; /* Slightly adjusted for Inter legibility */
+    --font-size: 16px;
 }
 
 * {
@@ -21,7 +21,8 @@ body {
     font-family: 'Inter', sans-serif;
     font-size: var(--font-size);
     font-weight: 400;
-    line-height: 1.5; /* Inter needs a bit more line-height than Awke */
+    line-height: 1.55;
+    text-transform: lowercase;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
 }
@@ -46,8 +47,8 @@ body::after {
     left: 0;
     width: 100%;
     padding: 2.5rem 3rem; /* Increased padding for better breathing room */
-    display: flex;
-    justify-content: space-between;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
     align-items: center;
     z-index: 100;
     mix-blend-mode: difference;
@@ -55,6 +56,7 @@ body::after {
 }
 
 .name {
+    justify-self: start;
     pointer-events: auto;
     transition: filter 0.6s ease;
     text-decoration: none;
@@ -68,13 +70,17 @@ body::after {
 
 .top-menu {
     display: flex;
-    gap: 4rem; /* Fixed, generous gap */
+    justify-content: space-between;
+    gap: 1.25rem;
     align-items: center;
+    width: 100%;
+    padding-left: 3.5rem;
 }
 
 .top-menu a {
     text-decoration: none;
     color: #ffffff;
+    white-space: nowrap;
     transition: filter 0.6s ease, opacity 0.3s ease;
     opacity: 1; /* Full opacity to ensure sharp contrast with mix-blend-mode */
 }
@@ -165,6 +171,623 @@ body::after {
     filter: grayscale(0%);
 }
 
+/* Workshops Bands */
+.workshop-band {
+    --band-bg: var(--bg-color);
+    --band-bg-rgb: 244, 244, 240;
+    margin: 0 -3rem;
+    padding: 4.5rem 3rem;
+    background-color: var(--band-bg);
+    overflow-x: clip;
+    transition: background-color 0.8s ease;
+}
+
+.workshop-band-inner {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: 0;
+    align-items: start;
+}
+
+.workshop-media {
+    min-width: 0;
+    position: relative;
+    z-index: 1;
+}
+
+.workshop-carousel-viewport {
+    --left-fade: 0;
+    --right-fade: 0;
+    position: relative;
+}
+
+.workshop-carousel {
+    --mask-left: rgba(0, 0, 0, calc(1 - var(--left-fade))) 0.4rem, rgba(0, 0, 0, calc(1 - 0.55 * var(--left-fade))) 3rem, #000 6.5rem;
+    --mask-right: #000 calc(100% - 13.5rem), rgba(0, 0, 0, calc(1 - 0.55 * var(--right-fade))) calc(100% - 9.5rem), rgba(0, 0, 0, calc(1 - 0.88 * var(--right-fade))) calc(100% - 5.5rem), rgba(0, 0, 0, calc(1 - var(--right-fade))) calc(100% - 1.5rem);
+    display: flex;
+    gap: 0.35rem;
+    margin-left: -3rem;
+    margin-right: -4rem;
+    padding-left: 3rem;
+    padding-right: 0;
+    scroll-padding-left: 6.25rem;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+    outline: none;
+    -webkit-mask-image: linear-gradient(to right, var(--mask-left), var(--mask-right));
+    mask-image: linear-gradient(to right, var(--mask-left), var(--mask-right));
+}
+
+.workshop-carousel-viewport.is-looping .workshop-carousel {
+    padding-left: 0;
+}
+
+.workshop-carousel-viewport.is-looping .workshop-carousel::after {
+    display: none;
+}
+
+.workshop-carousel.is-wrapping {
+    scroll-snap-type: none;
+}
+
+.workshop-carousel.is-wrapping .workshop-caption {
+    transition: none;
+}
+
+.workshop-carousel::after {
+    content: "";
+    flex: 0 0 13.5rem;
+}
+
+.workshop-carousel::-webkit-scrollbar {
+    display: none;
+}
+
+.carousel-edge-blur {
+    position: absolute;
+    top: -0.75rem;
+    bottom: -0.75rem;
+    pointer-events: none;
+    z-index: 2;
+    opacity: 1;
+}
+
+.carousel-edge-blur--left {
+    left: -3rem;
+    width: 7rem;
+    transform: translateX(calc((var(--left-fade) - 1) * 100%));
+}
+
+.carousel-edge-blur--right {
+    right: -4rem;
+    width: 13.5rem;
+}
+
+.carousel-blur-step {
+    position: absolute;
+    inset: 0;
+    -webkit-mask-composite: source-in;
+    mask-composite: intersect;
+}
+
+.carousel-blur-step--1 {
+    backdrop-filter: blur(4px) saturate(1.06);
+    -webkit-backdrop-filter: blur(4px) saturate(1.06);
+}
+
+.carousel-blur-step--2 {
+    backdrop-filter: blur(10px) saturate(1.1);
+    -webkit-backdrop-filter: blur(10px) saturate(1.1);
+}
+
+.carousel-blur-step--3 {
+    backdrop-filter: blur(20px) saturate(1.14);
+    -webkit-backdrop-filter: blur(20px) saturate(1.14);
+}
+
+.carousel-blur-step--4 {
+    backdrop-filter: blur(36px) saturate(1.18);
+    -webkit-backdrop-filter: blur(36px) saturate(1.18);
+}
+
+.carousel-edge-blur--left .carousel-blur-step--1 {
+    -webkit-mask-image:
+        linear-gradient(to left, transparent 0%, #000 18%, #000 72%, transparent 94%),
+        linear-gradient(to bottom, transparent 0%, #000 4%, #000 94%, transparent 100%);
+    mask-image:
+        linear-gradient(to left, transparent 0%, #000 18%, #000 72%, transparent 94%),
+        linear-gradient(to bottom, transparent 0%, #000 4%, #000 94%, transparent 100%);
+}
+
+.carousel-edge-blur--left .carousel-blur-step--2 {
+    -webkit-mask-image:
+        linear-gradient(to left, transparent 10%, #000 34%, #000 80%, transparent 97%),
+        linear-gradient(to bottom, transparent 0%, #000 4%, #000 94%, transparent 100%);
+    mask-image:
+        linear-gradient(to left, transparent 10%, #000 34%, #000 80%, transparent 97%),
+        linear-gradient(to bottom, transparent 0%, #000 4%, #000 94%, transparent 100%);
+}
+
+.carousel-edge-blur--left .carousel-blur-step--3 {
+    -webkit-mask-image:
+        linear-gradient(to left, transparent 24%, #000 52%, #000 88%, transparent 99%),
+        linear-gradient(to bottom, transparent 0%, #000 4%, #000 94%, transparent 100%);
+    mask-image:
+        linear-gradient(to left, transparent 24%, #000 52%, #000 88%, transparent 99%),
+        linear-gradient(to bottom, transparent 0%, #000 4%, #000 94%, transparent 100%);
+}
+
+.carousel-edge-blur--left .carousel-blur-step--4 {
+    -webkit-mask-image:
+        linear-gradient(to left, transparent 42%, #000 72%, #000 94%, transparent 100%),
+        linear-gradient(to bottom, transparent 0%, #000 4%, #000 94%, transparent 100%);
+    mask-image:
+        linear-gradient(to left, transparent 42%, #000 72%, #000 94%, transparent 100%),
+        linear-gradient(to bottom, transparent 0%, #000 4%, #000 94%, transparent 100%);
+}
+
+.carousel-edge-blur--right .carousel-blur-step--1 {
+    -webkit-mask-image:
+        linear-gradient(to right, transparent 0%, #000 12%, #000 55%, transparent 90%),
+        linear-gradient(to bottom, transparent 0%, #000 4%, #000 94%, transparent 100%);
+    mask-image:
+        linear-gradient(to right, transparent 0%, #000 12%, #000 55%, transparent 90%),
+        linear-gradient(to bottom, transparent 0%, #000 4%, #000 94%, transparent 100%);
+}
+
+.carousel-edge-blur--right .carousel-blur-step--2 {
+    -webkit-mask-image:
+        linear-gradient(to right, transparent 10%, #000 28%, #000 68%, transparent 94%),
+        linear-gradient(to bottom, transparent 0%, #000 4%, #000 94%, transparent 100%);
+    mask-image:
+        linear-gradient(to right, transparent 10%, #000 28%, #000 68%, transparent 94%),
+        linear-gradient(to bottom, transparent 0%, #000 4%, #000 94%, transparent 100%);
+}
+
+.carousel-edge-blur--right .carousel-blur-step--3 {
+    background: rgba(var(--band-bg-rgb), 0.22);
+    -webkit-mask-image:
+        linear-gradient(to right, transparent 22%, #000 46%, #000 82%, transparent 98%),
+        linear-gradient(to bottom, transparent 0%, #000 4%, #000 94%, transparent 100%);
+    mask-image:
+        linear-gradient(to right, transparent 22%, #000 46%, #000 82%, transparent 98%),
+        linear-gradient(to bottom, transparent 0%, #000 4%, #000 94%, transparent 100%);
+}
+
+.carousel-edge-blur--right .carousel-blur-step--4 {
+    background: rgba(var(--band-bg-rgb), 0.48);
+    -webkit-mask-image:
+        linear-gradient(to right, transparent 36%, #000 64%, #000 90%, transparent 100%),
+        linear-gradient(to bottom, transparent 0%, #000 4%, #000 94%, transparent 100%);
+    mask-image:
+        linear-gradient(to right, transparent 36%, #000 64%, #000 90%, transparent 100%),
+        linear-gradient(to bottom, transparent 0%, #000 4%, #000 94%, transparent 100%);
+}
+
+/* Progressive edge blur opacity is driven continuously by --left-fade and --right-fade */
+
+.workshop-slide {
+    flex: 0 0 auto;
+    max-width: min(44vw, 680px);
+    scroll-snap-align: start;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.6rem;
+    min-width: 0;
+}
+
+.workshop-slide:only-child {
+    max-width: 100%;
+}
+
+.workshop-media video,
+.workshop-media img {
+    width: auto;
+    max-width: 100%;
+    max-height: 52vh;
+    height: auto;
+    display: block;
+}
+
+.workshop-slide--video-height img {
+    max-height: min(52vh, calc(min(44vw, 680px) * 9 / 16));
+}
+
+.workshop-video-item video {
+    width: 52vh;
+    max-width: 100%;
+    height: auto;
+    aspect-ratio: 1 / 1;
+    background: #000000;
+}
+
+.workshop-video-item--wide video {
+    width: min(44vw, 680px, calc(52vh * 16 / 9));
+    aspect-ratio: 16 / 9;
+    max-height: 52vh;
+}
+
+.workshop-video-item--tall video {
+    width: min(44vw, calc(52vh * 9 / 16));
+    aspect-ratio: 9 / 16;
+    max-height: 52vh;
+}
+
+.workshop-iframe-item iframe {
+    width: min(44vw, 680px, calc(52vh * 16 / 9));
+    max-width: 100%;
+    height: auto;
+    aspect-ratio: 16 / 9;
+    max-height: 52vh;
+    border: 0;
+    display: block;
+    background: #000000;
+}
+
+.workshop-slide:not(.is-active) iframe {
+    pointer-events: none;
+}
+
+.workshop-media img {
+    transition: opacity 0.8s ease, transform 0.8s ease;
+}
+
+.workshop-media video {
+    transition: opacity 0.8s ease, transform 0.8s ease;
+}
+
+.workshop-caption {
+    width: 0;
+    min-width: 100%;
+    font-size: inherit;
+    font-weight: inherit;
+    line-height: inherit;
+    opacity: 0;
+    transition: opacity 0.35s ease;
+}
+
+.workshop-slide.is-active .workshop-caption {
+    opacity: 1;
+}
+
+.carousel-btn {
+    position: absolute;
+    top: 44%;
+    transform: translateY(-50%);
+    z-index: 3;
+    background: none;
+    border: none;
+    color: #ffffff;
+    mix-blend-mode: difference;
+    font-family: inherit;
+    font-size: 2.5rem;
+    font-weight: 400;
+    line-height: 1;
+    cursor: pointer;
+    padding: 0.75rem 0.6rem;
+    transition: opacity 0.3s ease;
+}
+
+.carousel-prev {
+    left: -2.55rem;
+}
+
+.carousel-next {
+    right: -1.15rem;
+}
+
+.carousel-btn:disabled {
+    opacity: 0.18;
+    cursor: default;
+}
+
+.workshop-info {
+    position: relative;
+    z-index: 5;
+    padding-left: 3.5rem;
+    display: grid;
+    grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.35fr);
+    gap: 2rem;
+    align-items: start;
+    pointer-events: none;
+    transition: opacity 0.8s ease;
+}
+
+.workshop-info > * {
+    pointer-events: auto;
+}
+
+.workshop-title,
+.workshop-date,
+.workshop-location,
+.workshop-authors {
+    font-size: inherit;
+    font-weight: inherit;
+    line-height: inherit;
+}
+
+.workshop-title,
+.workshop-authors {
+    margin-top: 1.55em;
+}
+
+.workshop-header > :first-child {
+    margin-top: 0;
+}
+
+.bobok-band .workshop-date {
+    margin-top: 1.55em;
+}
+
+.bobok-festivals {
+    margin-top: 1.55em;
+    list-style: none;
+}
+
+.bobok-festivals li + li {
+    margin-top: 0.45em;
+}
+
+.workshop-description {
+    font-size: inherit;
+    font-weight: inherit;
+    line-height: inherit;
+    max-width: 44ch;
+}
+
+.workshop-description p + p {
+    margin-top: 1.55em;
+}
+
+.workshop-info a {
+    color: inherit;
+    text-decoration: underline;
+    text-underline-offset: 0.2em;
+}
+
+/* Exhibitions Section: common fixed band height, larger image gap, taller gallery */
+#exhibitions .workshop-band {
+    min-height: calc(66vh + 9rem);
+}
+
+#exhibitions .workshop-carousel {
+    height: 66vh;
+    align-items: flex-start;
+}
+
+#exhibitions .workshop-carousel,
+#workshops .workshop-carousel {
+    gap: 1.75rem;
+}
+
+#exhibitions .workshop-media img,
+#exhibitions .workshop-media video {
+    max-height: 66vh;
+}
+
+#exhibitions .workshop-slide:not(.is-poster) img {
+    cursor: zoom-in;
+}
+
+/* Exhibitions Lightbox */
+.lightbox {
+    position: fixed;
+    inset: 0;
+    z-index: 1200;
+    background: rgba(17, 17, 17, 0.92);
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 3rem 4.5rem;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.25s ease;
+}
+
+.lightbox.is-open {
+    opacity: 1;
+    pointer-events: auto;
+}
+
+.lightbox-image {
+    max-width: 100%;
+    max-height: 100%;
+    width: auto;
+    height: auto;
+    object-fit: contain;
+    display: block;
+    cursor: zoom-out;
+}
+
+.lightbox-close,
+.lightbox-btn {
+    position: absolute;
+    background: none;
+    border: none;
+    color: #f4f4f0;
+    font-family: inherit;
+    font-weight: 400;
+    line-height: 1;
+    cursor: pointer;
+    padding: 0.75rem;
+    opacity: 0.8;
+    transition: opacity 0.2s ease;
+}
+
+.lightbox-close:hover,
+.lightbox-btn:hover {
+    opacity: 1;
+}
+
+.lightbox-close {
+    top: 1.5rem;
+    right: 2rem;
+    font-size: 1.75rem;
+}
+
+.lightbox-btn {
+    top: 50%;
+    transform: translateY(-50%);
+    font-size: 2.25rem;
+}
+
+.lightbox-prev {
+    left: 1.25rem;
+}
+
+.lightbox-next {
+    right: 1.25rem;
+}
+
+.lightbox-btn[hidden] {
+    display: none;
+}
+
+#exhibitions .workshop-iframe-item iframe {
+    max-height: 66vh;
+    width: min(44vw, 680px, calc(66vh * 16 / 9));
+}
+
+#exhibitions .workshop-description p + p {
+    margin-top: 1em;
+}
+
+@media (min-width: 1241px) {
+    #exhibitions .workshop-info {
+        grid-template-columns: minmax(0, 0.56fr) minmax(0, 1.64fr);
+        gap: 1.5rem;
+    }
+
+    #exhibitions .workshop-description {
+        max-width: none;
+    }
+}
+
+/* Motion Section: full-bleed edge-to-edge bands */
+.motion-band {
+    padding: 4.5rem 0;
+}
+
+.untitled-v2-band {
+    --motion-media-height: 55vh;
+}
+
+.motion-band .workshop-header {
+    align-self: end;
+}
+
+.motion-band .workshop-authors {
+    margin-top: 0;
+}
+
+.motion-heading {
+    padding: 0;
+    margin-left: var(--exhibitions-left, calc(50% + 3.5rem));
+    margin-bottom: 1.75rem;
+    font-size: inherit;
+    font-weight: inherit;
+    line-height: inherit;
+}
+
+.motion-band .workshop-info {
+    padding-left: 0;
+    margin-left: var(--exhibitions-left, calc(50% + 3.5rem));
+    margin-right: 3rem;
+    margin-bottom: 1.75rem;
+    pointer-events: auto;
+}
+
+.motion-band .workshop-description {
+    max-width: none;
+}
+
+.motion-band .workshop-carousel {
+    --mask-right: #000 calc(100% - 6.5rem), rgba(0, 0, 0, calc(1 - 0.55 * var(--right-fade))) calc(100% - 3rem), rgba(0, 0, 0, calc(1 - var(--right-fade))) calc(100% - 0.4rem);
+    margin-left: 0;
+    margin-right: 0;
+    width: 100%;
+    height: auto;
+    gap: 0.35rem;
+    align-items: flex-start;
+}
+
+.motion-band .workshop-slide {
+    max-width: min(82vw, 1100px);
+}
+
+.motion-band .workshop-slide video,
+.motion-band .workshop-slide img {
+    width: min(82vw, calc(var(--motion-media-height, 60vh) * var(--reel-ratio, 1)));
+    max-width: 100%;
+    height: auto;
+    max-height: var(--motion-media-height, 60vh);
+    aspect-ratio: var(--reel-ratio, auto);
+}
+
+.motion-band .workshop-slide video {
+    background: #000000;
+}
+
+.motion-band .carousel-edge-blur--left {
+    left: 0;
+}
+
+.motion-band .carousel-edge-blur--right {
+    right: 0;
+    width: 7rem;
+}
+
+.motion-band .carousel-edge-blur--right .carousel-blur-step--1 {
+    -webkit-mask-image:
+        linear-gradient(to right, transparent 0%, #000 18%, #000 72%, transparent 94%),
+        linear-gradient(to bottom, transparent 0%, #000 4%, #000 94%, transparent 100%);
+    mask-image:
+        linear-gradient(to right, transparent 0%, #000 18%, #000 72%, transparent 94%),
+        linear-gradient(to bottom, transparent 0%, #000 4%, #000 94%, transparent 100%);
+}
+
+.motion-band .carousel-edge-blur--right .carousel-blur-step--2 {
+    -webkit-mask-image:
+        linear-gradient(to right, transparent 10%, #000 34%, #000 80%, transparent 97%),
+        linear-gradient(to bottom, transparent 0%, #000 4%, #000 94%, transparent 100%);
+    mask-image:
+        linear-gradient(to right, transparent 10%, #000 34%, #000 80%, transparent 97%),
+        linear-gradient(to bottom, transparent 0%, #000 4%, #000 94%, transparent 100%);
+}
+
+.motion-band .carousel-edge-blur--right .carousel-blur-step--3 {
+    background: transparent;
+    -webkit-mask-image:
+        linear-gradient(to right, transparent 24%, #000 52%, #000 88%, transparent 99%),
+        linear-gradient(to bottom, transparent 0%, #000 4%, #000 94%, transparent 100%);
+    mask-image:
+        linear-gradient(to right, transparent 24%, #000 52%, #000 88%, transparent 99%),
+        linear-gradient(to bottom, transparent 0%, #000 4%, #000 94%, transparent 100%);
+}
+
+.motion-band .carousel-edge-blur--right .carousel-blur-step--4 {
+    background: transparent;
+    -webkit-mask-image:
+        linear-gradient(to right, transparent 42%, #000 72%, #000 94%, transparent 100%),
+        linear-gradient(to bottom, transparent 0%, #000 4%, #000 94%, transparent 100%);
+    mask-image:
+        linear-gradient(to right, transparent 42%, #000 72%, #000 94%, transparent 100%),
+        linear-gradient(to bottom, transparent 0%, #000 4%, #000 94%, transparent 100%);
+}
+
+.motion-band .carousel-prev {
+    left: 0.75rem;
+}
+
+.motion-band .carousel-next {
+    right: 0.75rem;
+}
+
 /* Cinematic Mode */
 html.locked, body.locked {
     overflow: hidden !important;
@@ -195,10 +818,32 @@ body.cinematic-mode .gallery video:not(.video-playing) {
     z-index: 10;
 }
 
+/* Narrow Desktop / Tablet Header (single horizontal line across full width) */
+@media (max-width: 1240px) and (min-width: 769px) {
+    .top-bar {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 1.5rem;
+    }
+
+    .top-menu {
+        padding-left: 0;
+        width: auto;
+        justify-content: flex-end;
+        gap: clamp(1rem, 2.4vw, 2.5rem);
+    }
+
+    .workshop-info {
+        grid-template-columns: 1fr;
+        gap: 1.55em;
+    }
+}
+
 /* Mobile Optimizations */
 @media (max-width: 768px) {
     :root {
-        --font-size: 16px;
+        --font-size: 14px;
     }
 
     html, body {
@@ -224,8 +869,12 @@ body.cinematic-mode .gallery video:not(.video-playing) {
         z-index: 100;
         display: flex;
         flex-direction: row;
+        justify-content: flex-end;
         align-items: center;
-        gap: 15px;
+        width: auto;
+        gap: clamp(5px, 1.8vw, 10px);
+        font-size: clamp(9px, 2.65vw, 12.5px);
+        padding-left: 0;
     }
 
     .top-menu a.active {
@@ -272,5 +921,207 @@ body.cinematic-mode .gallery video:not(.video-playing) {
         bottom: auto;
         max-width: calc(100% - 3rem);
         margin: 0;
+    }
+
+    .workshop-band {
+        margin: 0;
+        padding: 3rem 1.5rem;
+    }
+
+    .workshop-band:first-child {
+        padding-top: 15vh;
+    }
+
+    .workshop-band:last-child {
+        padding-bottom: 20vh;
+    }
+
+    .workshop-band-inner {
+        grid-template-columns: 1fr;
+        gap: 2rem;
+    }
+
+    .workshop-info {
+        position: static;
+        order: -1;
+        padding-left: 0;
+        grid-template-columns: 1fr;
+        gap: 1.25rem;
+        pointer-events: auto;
+    }
+
+    .workshop-slide {
+        max-width: 82vw;
+    }
+
+    .workshop-carousel {
+        --mask-left: rgba(0, 0, 0, calc(1 - var(--left-fade))) 0.25rem, rgba(0, 0, 0, calc(1 - 0.55 * var(--left-fade))) 2rem, #000 3.75rem;
+        --mask-right: #000 calc(100% - 7.5rem), rgba(0, 0, 0, calc(1 - 0.5 * var(--right-fade))) calc(100% - 3.5rem), rgba(0, 0, 0, calc(1 - var(--right-fade))) calc(100% - 0.4rem);
+        gap: 0.3rem;
+        margin-left: -1.5rem;
+        margin-right: -1.5rem;
+        padding-left: 1.5rem;
+        padding-right: 0;
+        scroll-padding-left: 4.25rem;
+    }
+
+    .workshop-carousel::after {
+        flex: 0 0 7rem;
+    }
+
+    .workshop-media img,
+    .workshop-media video {
+        max-height: 50vh;
+    }
+
+    .workshop-slide--video-height img {
+        max-height: min(50vh, calc(82vw * 9 / 16));
+    }
+
+    .workshop-video-item video {
+        width: 50vh;
+    }
+
+    .workshop-video-item--wide video {
+        width: min(82vw, calc(50vh * 16 / 9));
+        max-height: 50vh;
+    }
+
+    .workshop-video-item--tall video {
+        width: min(82vw, calc(50vh * 9 / 16));
+        max-height: 50vh;
+    }
+
+    .workshop-iframe-item iframe {
+        width: min(82vw, calc(50vh * 16 / 9));
+    }
+
+    #exhibitions .workshop-band {
+        min-height: 0;
+    }
+
+    #exhibitions .workshop-carousel {
+        height: 52vh;
+    }
+
+    #exhibitions .workshop-carousel,
+    #workshops .workshop-carousel {
+        gap: 1rem;
+    }
+
+    #exhibitions .workshop-media img,
+    #exhibitions .workshop-media video {
+        max-height: 52vh;
+    }
+
+    #exhibitions .workshop-iframe-item iframe {
+        width: min(82vw, calc(52vh * 16 / 9));
+        max-height: 52vh;
+    }
+
+    .motion-band {
+        padding: 3rem 0;
+    }
+
+    .motion-band:first-child {
+        padding-top: 15vh;
+    }
+
+    .motion-band:last-child {
+        padding-bottom: 20vh;
+    }
+
+    .motion-heading {
+        padding: 0;
+        margin-left: var(--exhibitions-left, 1.5rem);
+        margin-bottom: 1.25rem;
+    }
+
+    .motion-band .workshop-info {
+        margin-left: 1.5rem;
+        margin-right: 1.5rem;
+        margin-bottom: 1.25rem;
+        padding-left: 0;
+    }
+
+            .motion-band .workshop-carousel {
+        --mask-right: #000 calc(100% - 3.75rem), rgba(0, 0, 0, calc(1 - 0.55 * var(--right-fade))) calc(100% - 2rem), rgba(0, 0, 0, calc(1 - var(--right-fade))) calc(100% - 0.25rem);
+        margin-left: 0;
+        margin-right: 0;
+        height: auto;
+        gap: 0.3rem;
+    }
+
+    .motion-band .workshop-slide video,
+    .motion-band .workshop-slide img {
+        width: min(82vw, calc(52vh * var(--reel-ratio, 1)));
+        max-height: 52vh;
+    }
+
+    .motion-band .carousel-edge-blur--left {
+        left: 0;
+    }
+
+    .motion-band .carousel-edge-blur--right {
+        right: 0;
+        width: 4.25rem;
+    }
+
+    .motion-band .carousel-prev {
+        left: 0.35rem;
+    }
+
+    .motion-band .carousel-next {
+        right: 0.35rem;
+    }
+
+    .lightbox {
+        padding: 3.5rem 1.25rem;
+    }
+
+    .lightbox-close {
+        top: 1rem;
+        right: 1rem;
+    }
+
+    .lightbox-btn {
+        font-size: 1.75rem;
+        padding: 0.5rem;
+    }
+
+    .lightbox-prev {
+        left: 0.5rem;
+    }
+
+    .lightbox-next {
+        right: 0.5rem;
+    }
+
+    .carousel-btn {
+        font-size: 1.75rem;
+        padding: 0.5rem 0.25rem;
+    }
+
+    .carousel-prev {
+        left: -1.25rem;
+    }
+
+    .carousel-next {
+        right: -1.25rem;
+    }
+
+    .carousel-edge-blur {
+        top: -0.5rem;
+        bottom: -0.5rem;
+    }
+
+    .carousel-edge-blur--left {
+        left: -1.5rem;
+        width: 4.25rem;
+    }
+
+    .carousel-edge-blur--right {
+        right: -1.5rem;
+        width: 8rem;
     }
 }
