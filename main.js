@@ -102,12 +102,19 @@ document.addEventListener('DOMContentLoaded', () => {
         let isProgrammaticWrap = false;
         let settleTimer = null;
 
+        function isMobileCentered() {
+            return window.innerWidth <= 768;
+        }
+
         function getScrollPadLeft() {
             const cs = getComputedStyle(carousel);
             return parseFloat(cs.scrollPaddingLeft) || parseFloat(cs.paddingLeft) || 0;
         }
 
         function getSlideScrollLeft(slide) {
+            if (isMobileCentered()) {
+                return slide.offsetLeft - carousel.offsetLeft - (carousel.clientWidth - slide.offsetWidth) / 2;
+            }
             return slide.offsetLeft - carousel.offsetLeft - getScrollPadLeft();
         }
 
@@ -193,12 +200,18 @@ document.addEventListener('DOMContentLoaded', () => {
         function updateCarouselState() {
             if (slides[midStartIndex].offsetParent === null) return;
 
-            const cLeft = carousel.getBoundingClientRect().left + getScrollPadLeft();
+            const centered = isMobileCentered();
+            const carouselRect = carousel.getBoundingClientRect();
+            const anchor = centered
+                ? carouselRect.left + carousel.clientWidth / 2
+                : carouselRect.left + getScrollPadLeft();
             let closestIdx = activeIndex;
             let minDiff = Infinity;
 
             slides.forEach((slide, idx) => {
-                const diff = Math.abs(slide.getBoundingClientRect().left - cLeft);
+                const rect = slide.getBoundingClientRect();
+                const slideAnchor = centered ? rect.left + rect.width / 2 : rect.left;
+                const diff = Math.abs(slideAnchor - anchor);
                 if (diff < minDiff) {
                     minDiff = diff;
                     closestIdx = idx;

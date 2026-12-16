@@ -202,8 +202,8 @@ body::after {
 }
 
 .workshop-carousel {
-    --mask-left: rgba(0, 0, 0, calc(1 - var(--left-fade))) 0.4rem, rgba(0, 0, 0, calc(1 - 0.55 * var(--left-fade))) 3rem, #000 6.5rem;
-    --mask-right: #000 calc(100% - 13.5rem), rgba(0, 0, 0, calc(1 - 0.55 * var(--right-fade))) calc(100% - 9.5rem), rgba(0, 0, 0, calc(1 - 0.88 * var(--right-fade))) calc(100% - 5.5rem), rgba(0, 0, 0, calc(1 - var(--right-fade))) calc(100% - 1.5rem);
+    --mask-left: rgba(0, 0, 0, calc(1 - var(--left-fade))) 0%, rgba(0, 0, 0, calc(1 - 0.86 * var(--left-fade))) 1.5rem, rgba(0, 0, 0, calc(1 - 0.52 * var(--left-fade))) 3.4rem, rgba(0, 0, 0, calc(1 - 0.16 * var(--left-fade))) 5.3rem, #000 7rem;
+    --mask-right: #000 calc(100% - 13.5rem), rgba(0, 0, 0, calc(1 - 0.18 * var(--right-fade))) calc(100% - 10.5rem), rgba(0, 0, 0, calc(1 - 0.52 * var(--right-fade))) calc(100% - 7rem), rgba(0, 0, 0, calc(1 - 0.85 * var(--right-fade))) calc(100% - 3.5rem), rgba(0, 0, 0, calc(1 - var(--right-fade))) 100%;
     display: flex;
     gap: 0.35rem;
     margin-left: -3rem;
@@ -273,97 +273,98 @@ body::after {
 }
 
 .carousel-blur-step--1 {
-    backdrop-filter: blur(4px) saturate(1.06);
-    -webkit-backdrop-filter: blur(4px) saturate(1.06);
+    backdrop-filter: blur(2.5px) brightness(1.03);
+    -webkit-backdrop-filter: blur(2.5px) brightness(1.03);
 }
 
 .carousel-blur-step--2 {
-    backdrop-filter: blur(10px) saturate(1.1);
-    -webkit-backdrop-filter: blur(10px) saturate(1.1);
+    backdrop-filter: blur(6px) brightness(1.05);
+    -webkit-backdrop-filter: blur(6px) brightness(1.05);
 }
 
 .carousel-blur-step--3 {
-    backdrop-filter: blur(20px) saturate(1.14);
-    -webkit-backdrop-filter: blur(20px) saturate(1.14);
+    backdrop-filter: blur(12px) brightness(1.07);
+    -webkit-backdrop-filter: blur(12px) brightness(1.07);
 }
 
 .carousel-blur-step--4 {
-    backdrop-filter: blur(36px) saturate(1.18);
-    -webkit-backdrop-filter: blur(36px) saturate(1.18);
+    backdrop-filter: blur(20px) brightness(1.08);
+    -webkit-backdrop-filter: blur(20px) brightness(1.08);
+    background: rgba(var(--band-bg-rgb), 0.18);
 }
 
 .carousel-edge-blur--left .carousel-blur-step--1 {
     -webkit-mask-image:
-        linear-gradient(to left, transparent 0%, #000 18%, #000 72%, transparent 94%),
-        linear-gradient(to bottom, transparent 0%, #000 4%, #000 94%, transparent 100%);
+        linear-gradient(to left, transparent 0%, rgba(0, 0, 0, 0.45) 30%, rgba(0, 0, 0, 0.85) 68%, transparent 100%),
+        linear-gradient(to bottom, transparent 0%, #000 6%, #000 94%, transparent 100%);
     mask-image:
-        linear-gradient(to left, transparent 0%, #000 18%, #000 72%, transparent 94%),
-        linear-gradient(to bottom, transparent 0%, #000 4%, #000 94%, transparent 100%);
+        linear-gradient(to left, transparent 0%, rgba(0, 0, 0, 0.45) 30%, rgba(0, 0, 0, 0.85) 68%, transparent 100%),
+        linear-gradient(to bottom, transparent 0%, #000 6%, #000 94%, transparent 100%);
 }
 
 .carousel-edge-blur--left .carousel-blur-step--2 {
     -webkit-mask-image:
-        linear-gradient(to left, transparent 10%, #000 34%, #000 80%, transparent 97%),
-        linear-gradient(to bottom, transparent 0%, #000 4%, #000 94%, transparent 100%);
+        linear-gradient(to left, transparent 8%, rgba(0, 0, 0, 0.4) 42%, rgba(0, 0, 0, 0.9) 78%, transparent 100%),
+        linear-gradient(to bottom, transparent 0%, #000 6%, #000 94%, transparent 100%);
     mask-image:
-        linear-gradient(to left, transparent 10%, #000 34%, #000 80%, transparent 97%),
-        linear-gradient(to bottom, transparent 0%, #000 4%, #000 94%, transparent 100%);
+        linear-gradient(to left, transparent 8%, rgba(0, 0, 0, 0.4) 42%, rgba(0, 0, 0, 0.9) 78%, transparent 100%),
+        linear-gradient(to bottom, transparent 0%, #000 6%, #000 94%, transparent 100%);
 }
 
 .carousel-edge-blur--left .carousel-blur-step--3 {
     -webkit-mask-image:
-        linear-gradient(to left, transparent 24%, #000 52%, #000 88%, transparent 99%),
-        linear-gradient(to bottom, transparent 0%, #000 4%, #000 94%, transparent 100%);
+        linear-gradient(to left, transparent 18%, rgba(0, 0, 0, 0.45) 54%, rgba(0, 0, 0, 0.92) 86%, transparent 100%),
+        linear-gradient(to bottom, transparent 0%, #000 6%, #000 94%, transparent 100%);
     mask-image:
-        linear-gradient(to left, transparent 24%, #000 52%, #000 88%, transparent 99%),
-        linear-gradient(to bottom, transparent 0%, #000 4%, #000 94%, transparent 100%);
+        linear-gradient(to left, transparent 18%, rgba(0, 0, 0, 0.45) 54%, rgba(0, 0, 0, 0.92) 86%, transparent 100%),
+        linear-gradient(to bottom, transparent 0%, #000 6%, #000 94%, transparent 100%);
 }
 
 .carousel-edge-blur--left .carousel-blur-step--4 {
     -webkit-mask-image:
-        linear-gradient(to left, transparent 42%, #000 72%, #000 94%, transparent 100%),
-        linear-gradient(to bottom, transparent 0%, #000 4%, #000 94%, transparent 100%);
+        linear-gradient(to left, transparent 28%, rgba(0, 0, 0, 0.45) 64%, #000 94%, rgba(0, 0, 0, 0.65) 100%),
+        linear-gradient(to bottom, transparent 0%, #000 6%, #000 94%, transparent 100%);
     mask-image:
-        linear-gradient(to left, transparent 42%, #000 72%, #000 94%, transparent 100%),
-        linear-gradient(to bottom, transparent 0%, #000 4%, #000 94%, transparent 100%);
+        linear-gradient(to left, transparent 28%, rgba(0, 0, 0, 0.45) 64%, #000 94%, rgba(0, 0, 0, 0.65) 100%),
+        linear-gradient(to bottom, transparent 0%, #000 6%, #000 94%, transparent 100%);
 }
 
 .carousel-edge-blur--right .carousel-blur-step--1 {
     -webkit-mask-image:
-        linear-gradient(to right, transparent 0%, #000 12%, #000 55%, transparent 90%),
-        linear-gradient(to bottom, transparent 0%, #000 4%, #000 94%, transparent 100%);
+        linear-gradient(to right, transparent 0%, rgba(0, 0, 0, 0.45) 30%, rgba(0, 0, 0, 0.85) 68%, transparent 100%),
+        linear-gradient(to bottom, transparent 0%, #000 6%, #000 94%, transparent 100%);
     mask-image:
-        linear-gradient(to right, transparent 0%, #000 12%, #000 55%, transparent 90%),
-        linear-gradient(to bottom, transparent 0%, #000 4%, #000 94%, transparent 100%);
+        linear-gradient(to right, transparent 0%, rgba(0, 0, 0, 0.45) 30%, rgba(0, 0, 0, 0.85) 68%, transparent 100%),
+        linear-gradient(to bottom, transparent 0%, #000 6%, #000 94%, transparent 100%);
 }
 
 .carousel-edge-blur--right .carousel-blur-step--2 {
     -webkit-mask-image:
-        linear-gradient(to right, transparent 10%, #000 28%, #000 68%, transparent 94%),
-        linear-gradient(to bottom, transparent 0%, #000 4%, #000 94%, transparent 100%);
+        linear-gradient(to right, transparent 8%, rgba(0, 0, 0, 0.4) 42%, rgba(0, 0, 0, 0.9) 78%, transparent 100%),
+        linear-gradient(to bottom, transparent 0%, #000 6%, #000 94%, transparent 100%);
     mask-image:
-        linear-gradient(to right, transparent 10%, #000 28%, #000 68%, transparent 94%),
-        linear-gradient(to bottom, transparent 0%, #000 4%, #000 94%, transparent 100%);
+        linear-gradient(to right, transparent 8%, rgba(0, 0, 0, 0.4) 42%, rgba(0, 0, 0, 0.9) 78%, transparent 100%),
+        linear-gradient(to bottom, transparent 0%, #000 6%, #000 94%, transparent 100%);
 }
 
 .carousel-edge-blur--right .carousel-blur-step--3 {
-    background: rgba(var(--band-bg-rgb), 0.22);
+    background: rgba(var(--band-bg-rgb), 0.16);
     -webkit-mask-image:
-        linear-gradient(to right, transparent 22%, #000 46%, #000 82%, transparent 98%),
-        linear-gradient(to bottom, transparent 0%, #000 4%, #000 94%, transparent 100%);
+        linear-gradient(to right, transparent 18%, rgba(0, 0, 0, 0.45) 54%, rgba(0, 0, 0, 0.92) 86%, transparent 100%),
+        linear-gradient(to bottom, transparent 0%, #000 6%, #000 94%, transparent 100%);
     mask-image:
-        linear-gradient(to right, transparent 22%, #000 46%, #000 82%, transparent 98%),
-        linear-gradient(to bottom, transparent 0%, #000 4%, #000 94%, transparent 100%);
+        linear-gradient(to right, transparent 18%, rgba(0, 0, 0, 0.45) 54%, rgba(0, 0, 0, 0.92) 86%, transparent 100%),
+        linear-gradient(to bottom, transparent 0%, #000 6%, #000 94%, transparent 100%);
 }
 
 .carousel-edge-blur--right .carousel-blur-step--4 {
-    background: rgba(var(--band-bg-rgb), 0.48);
+    background: rgba(var(--band-bg-rgb), 0.36);
     -webkit-mask-image:
-        linear-gradient(to right, transparent 36%, #000 64%, #000 90%, transparent 100%),
-        linear-gradient(to bottom, transparent 0%, #000 4%, #000 94%, transparent 100%);
+        linear-gradient(to right, transparent 28%, rgba(0, 0, 0, 0.45) 64%, #000 94%, rgba(0, 0, 0, 0.65) 100%),
+        linear-gradient(to bottom, transparent 0%, #000 6%, #000 94%, transparent 100%);
     mask-image:
-        linear-gradient(to right, transparent 36%, #000 64%, #000 90%, transparent 100%),
-        linear-gradient(to bottom, transparent 0%, #000 4%, #000 94%, transparent 100%);
+        linear-gradient(to right, transparent 28%, rgba(0, 0, 0, 0.45) 64%, #000 94%, rgba(0, 0, 0, 0.65) 100%),
+        linear-gradient(to bottom, transparent 0%, #000 6%, #000 94%, transparent 100%);
 }
 
 /* Progressive edge blur opacity is driven continuously by --left-fade and --right-fade */
@@ -707,7 +708,7 @@ body::after {
 }
 
 .motion-band .workshop-carousel {
-    --mask-right: #000 calc(100% - 6.5rem), rgba(0, 0, 0, calc(1 - 0.55 * var(--right-fade))) calc(100% - 3rem), rgba(0, 0, 0, calc(1 - var(--right-fade))) calc(100% - 0.4rem);
+    --mask-right: #000 calc(100% - 7rem), rgba(0, 0, 0, calc(1 - 0.16 * var(--right-fade))) calc(100% - 5.3rem), rgba(0, 0, 0, calc(1 - 0.52 * var(--right-fade))) calc(100% - 3.4rem), rgba(0, 0, 0, calc(1 - 0.86 * var(--right-fade))) calc(100% - 1.5rem), rgba(0, 0, 0, calc(1 - var(--right-fade))) 100%;
     margin-left: 0;
     margin-right: 0;
     width: 100%;
@@ -744,40 +745,40 @@ body::after {
 
 .motion-band .carousel-edge-blur--right .carousel-blur-step--1 {
     -webkit-mask-image:
-        linear-gradient(to right, transparent 0%, #000 18%, #000 72%, transparent 94%),
-        linear-gradient(to bottom, transparent 0%, #000 4%, #000 94%, transparent 100%);
+        linear-gradient(to right, transparent 0%, rgba(0, 0, 0, 0.45) 30%, rgba(0, 0, 0, 0.85) 68%, transparent 100%),
+        linear-gradient(to bottom, transparent 0%, #000 6%, #000 94%, transparent 100%);
     mask-image:
-        linear-gradient(to right, transparent 0%, #000 18%, #000 72%, transparent 94%),
-        linear-gradient(to bottom, transparent 0%, #000 4%, #000 94%, transparent 100%);
+        linear-gradient(to right, transparent 0%, rgba(0, 0, 0, 0.45) 30%, rgba(0, 0, 0, 0.85) 68%, transparent 100%),
+        linear-gradient(to bottom, transparent 0%, #000 6%, #000 94%, transparent 100%);
 }
 
 .motion-band .carousel-edge-blur--right .carousel-blur-step--2 {
     -webkit-mask-image:
-        linear-gradient(to right, transparent 10%, #000 34%, #000 80%, transparent 97%),
-        linear-gradient(to bottom, transparent 0%, #000 4%, #000 94%, transparent 100%);
+        linear-gradient(to right, transparent 8%, rgba(0, 0, 0, 0.4) 42%, rgba(0, 0, 0, 0.9) 78%, transparent 100%),
+        linear-gradient(to bottom, transparent 0%, #000 6%, #000 94%, transparent 100%);
     mask-image:
-        linear-gradient(to right, transparent 10%, #000 34%, #000 80%, transparent 97%),
-        linear-gradient(to bottom, transparent 0%, #000 4%, #000 94%, transparent 100%);
+        linear-gradient(to right, transparent 8%, rgba(0, 0, 0, 0.4) 42%, rgba(0, 0, 0, 0.9) 78%, transparent 100%),
+        linear-gradient(to bottom, transparent 0%, #000 6%, #000 94%, transparent 100%);
 }
 
 .motion-band .carousel-edge-blur--right .carousel-blur-step--3 {
     background: transparent;
     -webkit-mask-image:
-        linear-gradient(to right, transparent 24%, #000 52%, #000 88%, transparent 99%),
-        linear-gradient(to bottom, transparent 0%, #000 4%, #000 94%, transparent 100%);
+        linear-gradient(to right, transparent 18%, rgba(0, 0, 0, 0.45) 54%, rgba(0, 0, 0, 0.92) 86%, transparent 100%),
+        linear-gradient(to bottom, transparent 0%, #000 6%, #000 94%, transparent 100%);
     mask-image:
-        linear-gradient(to right, transparent 24%, #000 52%, #000 88%, transparent 99%),
-        linear-gradient(to bottom, transparent 0%, #000 4%, #000 94%, transparent 100%);
+        linear-gradient(to right, transparent 18%, rgba(0, 0, 0, 0.45) 54%, rgba(0, 0, 0, 0.92) 86%, transparent 100%),
+        linear-gradient(to bottom, transparent 0%, #000 6%, #000 94%, transparent 100%);
 }
 
 .motion-band .carousel-edge-blur--right .carousel-blur-step--4 {
-    background: transparent;
+    background: rgba(var(--band-bg-rgb), 0.18);
     -webkit-mask-image:
-        linear-gradient(to right, transparent 42%, #000 72%, #000 94%, transparent 100%),
-        linear-gradient(to bottom, transparent 0%, #000 4%, #000 94%, transparent 100%);
+        linear-gradient(to right, transparent 28%, rgba(0, 0, 0, 0.45) 64%, #000 94%, rgba(0, 0, 0, 0.65) 100%),
+        linear-gradient(to bottom, transparent 0%, #000 6%, #000 94%, transparent 100%);
     mask-image:
-        linear-gradient(to right, transparent 42%, #000 72%, #000 94%, transparent 100%),
-        linear-gradient(to bottom, transparent 0%, #000 4%, #000 94%, transparent 100%);
+        linear-gradient(to right, transparent 28%, rgba(0, 0, 0, 0.45) 64%, #000 94%, rgba(0, 0, 0, 0.65) 100%),
+        linear-gradient(to bottom, transparent 0%, #000 6%, #000 94%, transparent 100%);
 }
 
 .motion-band .carousel-prev {
@@ -858,22 +859,24 @@ body.cinematic-mode .gallery video:not(.video-playing) {
     .name {
         position: fixed;
         bottom: 1.5rem;
-        left: 1.5rem;
+        left: auto;
+        right: 1.5rem;
         z-index: 100;
     }
 
     .top-menu {
         position: fixed;
         top: 1.5rem;
+        left: 1.5rem;
         right: 1.5rem;
         z-index: 100;
         display: flex;
         flex-direction: row;
-        justify-content: flex-end;
+        justify-content: space-between;
         align-items: center;
         width: auto;
-        gap: clamp(5px, 1.8vw, 10px);
-        font-size: clamp(9px, 2.65vw, 12.5px);
+        gap: 0.5rem;
+        font-size: clamp(9px, 2.75vw, 13px);
         padding-left: 0;
     }
 
@@ -943,7 +946,6 @@ body.cinematic-mode .gallery video:not(.video-playing) {
 
     .workshop-info {
         position: static;
-        order: -1;
         padding-left: 0;
         grid-template-columns: 1fr;
         gap: 1.25rem;
@@ -951,18 +953,19 @@ body.cinematic-mode .gallery video:not(.video-playing) {
     }
 
     .workshop-slide {
-        max-width: 82vw;
+        max-width: 72vw;
+        scroll-snap-align: center;
     }
 
     .workshop-carousel {
-        --mask-left: rgba(0, 0, 0, calc(1 - var(--left-fade))) 0.25rem, rgba(0, 0, 0, calc(1 - 0.55 * var(--left-fade))) 2rem, #000 3.75rem;
-        --mask-right: #000 calc(100% - 7.5rem), rgba(0, 0, 0, calc(1 - 0.5 * var(--right-fade))) calc(100% - 3.5rem), rgba(0, 0, 0, calc(1 - var(--right-fade))) calc(100% - 0.4rem);
+        --mask-left: rgba(0, 0, 0, calc(1 - var(--left-fade))) 0%, rgba(0, 0, 0, calc(1 - 0.85 * var(--left-fade))) 0.9rem, rgba(0, 0, 0, calc(1 - 0.5 * var(--left-fade))) 2rem, rgba(0, 0, 0, calc(1 - 0.15 * var(--left-fade))) 3.1rem, #000 3.75rem;
+        --mask-right: #000 calc(100% - 3.75rem), rgba(0, 0, 0, calc(1 - 0.15 * var(--right-fade))) calc(100% - 3.1rem), rgba(0, 0, 0, calc(1 - 0.5 * var(--right-fade))) calc(100% - 2rem), rgba(0, 0, 0, calc(1 - 0.85 * var(--right-fade))) calc(100% - 0.9rem), rgba(0, 0, 0, calc(1 - var(--right-fade))) 100%;
         gap: 0.3rem;
         margin-left: -1.5rem;
         margin-right: -1.5rem;
         padding-left: 1.5rem;
         padding-right: 0;
-        scroll-padding-left: 4.25rem;
+        scroll-padding-left: 0;
     }
 
     .workshop-carousel::after {
@@ -975,25 +978,25 @@ body.cinematic-mode .gallery video:not(.video-playing) {
     }
 
     .workshop-slide--video-height img {
-        max-height: min(50vh, calc(82vw * 9 / 16));
+        max-height: min(50vh, calc(72vw * 9 / 16));
     }
 
     .workshop-video-item video {
-        width: 50vh;
+        width: min(72vw, 50vh);
     }
 
     .workshop-video-item--wide video {
-        width: min(82vw, calc(50vh * 16 / 9));
+        width: min(72vw, calc(50vh * 16 / 9));
         max-height: 50vh;
     }
 
     .workshop-video-item--tall video {
-        width: min(82vw, calc(50vh * 9 / 16));
+        width: min(72vw, calc(50vh * 9 / 16));
         max-height: 50vh;
     }
 
     .workshop-iframe-item iframe {
-        width: min(82vw, calc(50vh * 16 / 9));
+        width: min(72vw, calc(50vh * 16 / 9));
     }
 
     #exhibitions .workshop-band {
@@ -1015,7 +1018,7 @@ body.cinematic-mode .gallery video:not(.video-playing) {
     }
 
     #exhibitions .workshop-iframe-item iframe {
-        width: min(82vw, calc(52vh * 16 / 9));
+        width: min(72vw, calc(52vh * 16 / 9));
         max-height: 52vh;
     }
 
@@ -1044,8 +1047,8 @@ body.cinematic-mode .gallery video:not(.video-playing) {
         padding-left: 0;
     }
 
-            .motion-band .workshop-carousel {
-        --mask-right: #000 calc(100% - 3.75rem), rgba(0, 0, 0, calc(1 - 0.55 * var(--right-fade))) calc(100% - 2rem), rgba(0, 0, 0, calc(1 - var(--right-fade))) calc(100% - 0.25rem);
+    .motion-band .workshop-carousel {
+        --mask-right: #000 calc(100% - 3.75rem), rgba(0, 0, 0, calc(1 - 0.15 * var(--right-fade))) calc(100% - 3.1rem), rgba(0, 0, 0, calc(1 - 0.5 * var(--right-fade))) calc(100% - 2rem), rgba(0, 0, 0, calc(1 - 0.85 * var(--right-fade))) calc(100% - 0.9rem), rgba(0, 0, 0, calc(1 - var(--right-fade))) 100%;
         margin-left: 0;
         margin-right: 0;
         height: auto;
@@ -1054,7 +1057,7 @@ body.cinematic-mode .gallery video:not(.video-playing) {
 
     .motion-band .workshop-slide video,
     .motion-band .workshop-slide img {
-        width: min(82vw, calc(52vh * var(--reel-ratio, 1)));
+        width: min(72vw, calc(52vh * var(--reel-ratio, 1)));
         max-height: 52vh;
     }
 
@@ -1064,7 +1067,7 @@ body.cinematic-mode .gallery video:not(.video-playing) {
 
     .motion-band .carousel-edge-blur--right {
         right: 0;
-        width: 4.25rem;
+        width: 3.75rem;
     }
 
     .motion-band .carousel-prev {
@@ -1117,11 +1120,19 @@ body.cinematic-mode .gallery video:not(.video-playing) {
 
     .carousel-edge-blur--left {
         left: -1.5rem;
-        width: 4.25rem;
+        width: 3.75rem;
     }
 
     .carousel-edge-blur--right {
         right: -1.5rem;
-        width: 8rem;
+        width: 3.75rem;
+    }
+
+    .carousel-edge-blur--right .carousel-blur-step--3 {
+        background: transparent;
+    }
+
+    .carousel-edge-blur--right .carousel-blur-step--4 {
+        background: rgba(var(--band-bg-rgb), 0.18);
     }
 }
